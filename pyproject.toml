@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openclaw-ai"
+version = "1.0.0"
+description = "OpenClaw AI Integration - Google AI and Nano Banana Pro Support"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "OpenClaw Team", email = "team@openclaw.dev"}
+]
+keywords = ["ai", "google-ai", "gemini", "local-inference", "openclaw"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "google-generativeai>=0.8.0",
+    "httpx>=0.27.0",
+    "aiohttp>=3.9.0",
+    "pyyaml>=6.0.1",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "structlog>=24.1.0",
+    "rich>=13.7.0",
+    "anyio>=4.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.0.0",
+    "ruff>=0.2.0",
+]
+local = [
+    "torch>=2.2.0",
+    "transformers>=4.38.0",
+    "onnxruntime>=1.17.0",
+]
+
+[project.scripts]
+openclaw-ai = "core.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/936210568-netizen/openclaw"
+Documentation = "https://github.com/936210568-netizen/openclaw/docs"
+Repository = "https://github.com/936210568-netizen/openclaw"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v"
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+select = ["E", "F", "I", "W"]

@@ -1,0 +1,165 @@
+# OpenClaw Model Configuration
+# ==============================
+
+# Model Registry
+models:
+  # Google AI Models
+  google:
+    gemini-2.0-flash:
+      display_name: "Gemini 2.0 Flash"
+      description: "快速响应的新一代模型"
+      capabilities:
+        - text_generation
+        - code_generation
+        - multimodal
+        - function_calling
+      context_window: 1000000
+      max_output_tokens: 8192
+      pricing:
+        input: 0.0001  # per 1K tokens
+        output: 0.0004
+    
+    gemini-2.0-pro:
+      display_name: "Gemini 2.0 Pro"
+      description: "高性能专业模型"
+      capabilities:
+        - text_generation
+        - code_generation
+        - multimodal
+        - function_calling
+        - reasoning
+      context_window: 2000000
+      max_output_tokens: 8192
+      pricing:
+        input: 0.00025
+        output: 0.001
+    
+    gemini-1.5-flash:
+      display_name: "Gemini 1.5 Flash"
+      description: "平衡速度和质量的模型"
+      capabilities:
+        - text_generation
+        - code_generation
+        - multimodal
+      context_window: 1000000
+      max_output_tokens: 8192
+      pricing:
+        input: 0.000075
+        output: 0.0003
+    
+    gemini-1.5-pro:
+      display_name: "Gemini 1.5 Pro"
+      description: "强大的专业级模型"
+      capabilities:
+        - text_generation
+        - code_generation
+        - multimodal
+        - reasoning
+      context_window: 2000000
+      max_output_tokens: 8192
+      pricing:
+        input: 0.00125
+        output: 0.005
+
+  # Local Models (Nano Banana Pro)
+  local:
+    llama-7b:
+      display_name: "LLaMA 7B"
+      description: "本地7B参数语言模型"
+      capabilities:
+        - text_generation
+        - code_generation
+      context_window: 4096
+      max_output_tokens: 2048
+      hardware_requirements:
+        min_ram_gb: 8
+        gpu_memory_gb: 6
+    
+    mistral-7b:
+      display_name: "Mistral 7B"
+      description: "高效的7B参数模型"
+      capabilities:
+        - text_generation
+        - code_generation
+        - reasoning
+      context_window: 8192
+      max_output_tokens: 4096
+      hardware_requirements:
+        min_ram_gb: 8
+        gpu_memory_gb: 6
+    
+    codellama-7b:
+      display_name: "Code LLaMA 7B"
+      description: "专为代码生成优化的模型"
+      capabilities:
+        - code_generation
+        - code_completion
+        - code_explanation
+      context_window: 16384
+      max_output_tokens: 4096
+      hardware_requirements:
+        min_ram_gb: 8
+        gpu_memory_gb: 6
+    
+    whisper-small:
+      display_name: "Whisper Small"
+      description: "语音转文字模型"
+      capabilities:
+        - speech_to_text
+        - translation
+      supported_languages:
+        - zh
+        - en
+        - ja
+        - ko
+      hardware_requirements:
+        min_ram_gb: 4
+        gpu_memory_gb: 2
+
+# Task to Model Mapping
+task_model_mapping:
+  text_generation:
+    default: "gemini-2.0-flash"
+    fallback: "llama-7b"
+  
+  code_generation:
+    default: "gemini-2.0-flash"
+    fallback: "codellama-7b"
+  
+  complex_reasoning:
+    default: "gemini-2.0-pro"
+    fallback: "mistral-7b"
+  
+  multimodal:
+    default: "gemini-2.0-flash"
+    fallback: null  # 本地暂无多模态支持
+  
+  speech_to_text:
+    default: "whisper-small"
+    fallback: null
+
+# Model Selection Strategy
+selection_strategy:
+  # 优先本地（降低成本）
+  cost_optimized:
+    priority:
+      - local
+      - google
+  
+  # 优先质量
+  quality_optimized:
+    priority:
+      - google
+      - local
+  
+  # 优先速度
+  speed_optimized:
+    priority:
+      - local  # 本地通常延迟更低
+      - google
+  
+  # 混合策略（默认）
+  hybrid:
+    simple_tasks: local
+    complex_tasks: google
+    fallback: google

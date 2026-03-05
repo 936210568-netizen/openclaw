@@ -1,0 +1,87 @@
+# OpenClaw Proxy Configuration
+# ==============================
+# 代理配置 - 适用于中国大陆用户
+
+# 代理设置
+proxy:
+  # 是否启用代理
+  enabled: false
+  
+  # HTTP代理
+  http_proxy: ""
+  # 示例: "http://127.0.0.1:7890"
+  
+  # HTTPS代理
+  https_proxy: ""
+  # 示例: "http://127.0.0.1:7890"
+  
+  # SOCKS5代理
+  socks5_proxy: ""
+  # 示例: "socks5://127.0.0.1:7891"
+  
+  # 不使用代理的地址列表
+  no_proxy:
+    - "localhost"
+    - "127.0.0.1"
+    - "192.168.*"
+    - "10.*"
+    - "*.local"
+
+# 常用代理预设
+proxy_presets:
+  clash:
+    http_proxy: "http://127.0.0.1:7890"
+    https_proxy: "http://127.0.0.1:7890"
+    socks5_proxy: "socks5://127.0.0.1:7891"
+  
+  v2ray:
+    http_proxy: "http://127.0.0.1:10809"
+    https_proxy: "http://127.0.0.1:10809"
+    socks5_proxy: "socks5://127.0.0.1:10808"
+  
+  shadowsocks:
+    socks5_proxy: "socks5://127.0.0.1:1080"
+
+# 重试策略
+retry:
+  # 最大重试次数
+  max_retries: 3
+  
+  # 重试延迟（秒）
+  retry_delay: 1.0
+  
+  # 指数退避
+  exponential_backoff: true
+  
+  # 最大延迟（秒）
+  max_delay: 30.0
+
+# 超时设置
+timeout:
+  # 连接超时（秒）
+  connect: 10
+  
+  # 读取超时（秒）
+  read: 60
+  
+  # 写入超时（秒）
+  write: 30
+  
+  # 总超时（秒）
+  total: 120
+
+# SSL设置
+ssl:
+  # 验证SSL证书
+  verify: true
+  
+  # 自定义CA证书路径（可选）
+  ca_cert: ""
+
+# DNS设置（可选）
+dns:
+  # 自定义DNS服务器
+  servers: []
+  # 示例:
+  # - "8.8.8.8"
+  # - "1.1.1.1"
